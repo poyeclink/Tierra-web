@@ -49,6 +49,7 @@
   --animate-spin-slow: spin 40s linear infinite;
   --animate-rise: rise 1.2s var(--ease-calm) both;
   --animate-scroll-cue: scroll-cue 2.4s var(--ease-calm) infinite;
+  --animate-nudge: nudge 2s var(--ease-calm) infinite;
   --animate-settle: settle 2.4s var(--ease-calm) both;
   --animate-float: float 7s ease-in-out infinite;
 
@@ -74,6 +75,16 @@
     from {
       opacity: 0;
       transform: translateY(1.5rem);
+    }
+  }
+
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(0.4rem);
     }
   }
 
@@ -152,8 +163,8 @@
     opacity: 0;
     transform: translateY(1.75rem);
     transition:
-      opacity 1s var(--ease-calm),
-      transform 1s var(--ease-calm);
+      opacity 1.2s var(--ease-calm),
+      transform 1.2s var(--ease-calm);
     transition-delay: var(--reveal-delay, 0ms);
   }
 

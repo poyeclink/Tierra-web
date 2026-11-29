@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { Container } from "@/presentation/components/ui/container";
 import { Eyebrow } from "@/presentation/components/ui/eyebrow";
+import { ScrollCue } from "@/presentation/components/ui/scroll-cue";
 import { heroContent } from "@/presentation/content/home";
 import { HeroVisual } from "./hero-visual";
 
@@ -32,13 +33,11 @@ export function Hero() {
         <HeroVisual />
       </Container>
 
-      <a
+      <ScrollCue
         href="#ritual"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.65rem] font-medium tracking-[0.3em] text-ink-muted uppercase [@media(min-height:760px)]:lg:flex"
-      >
-        Descubre
-        <span aria-hidden className="block h-10 w-px animate-scroll-cue bg-aqua" />
-      </a>
+        label="Ir a la siguiente sección: Del grano a la taza"
+        className="relative mx-auto mb-10 lg:absolute lg:bottom-6 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2"
+      />
     </section>
   );
 }

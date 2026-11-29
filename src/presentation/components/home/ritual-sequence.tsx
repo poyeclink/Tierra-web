@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { Container } from "@/presentation/components/ui/container";
 import { Eyebrow } from "@/presentation/components/ui/eyebrow";
+import { ScrollChevron } from "@/presentation/components/ui/scroll-cue";
 import { ritualBeats, ritualFrames, ritualSequenceContent } from "@/presentation/content/home";
 
 /** Keep in sync with the `motion-js` variant in globals.css. */
@@ -306,7 +307,7 @@ export function RitualSequence() {
             className="ritual-cue absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-[0.65rem] font-medium tracking-[0.3em] text-ink-muted uppercase motion-js:[@media(min-height:760px)]:lg:flex"
           >
             Desliza
-            <span className="block h-10 w-px animate-scroll-cue bg-aqua" />
+            <ScrollChevron />
           </div>
         </Container>
       </div>

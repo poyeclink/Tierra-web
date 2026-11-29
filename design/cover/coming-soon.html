@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tierra Coffee · Próximamente</title>
+  <!-- Cover de coming soon para la primera versión del sitio.
+       Render (Edge headless, desde design/cover):
+       msedge --headless --disable-gpu --hide-scrollbars --window-size=1920,1080 --screenshot=coming-soon.png coming-soon.html
+       Colores solo desde tokens. -->
+  <link rel="stylesheet" href="../../brand-assets/tokens/tokens.css">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      background: var(--brand-aqua);
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-body);
+    }
+    /* Textura de marca (torii) como capa sutil */
+    .texture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.07;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+    }
+    .logo {
+      width: 300px;
+      height: auto;
+    }
+    .frase {
+      width: 360px;
+      height: auto;
+    }
+    /* Texto grande sobre Aqua (3.06:1): solo válido con ≥ 24 px */
+    .soon {
+      margin: 0;
+      color: var(--brand-white);
+      font-size: 32px;
+      font-weight: var(--weight-medium);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <img class="texture" src="../../brand-assets/texturas/textura-aqua.svg" alt="">
+  <main class="stage">
+    <img class="logo" src="../../brand-assets/logos/svg/logo-principal-blanco.svg" alt="Tierra Coffee">
+    <!-- TODO: confirmar tagline exacto (docs/brand/05-pendientes.md). Usa "Stay grounded" como propuesta. -->
+    <img class="frase" src="../../brand-assets/frases/frase-stay-grounded-blanco.svg" alt="Stay grounded">
+    <!-- TODO: confirmar idioma del sitio y el texto de la leyenda. -->
+    <p class="soon">Próximamente</p>
+  </main>
+</body>
+</html>
