@@ -42,6 +42,7 @@ export function RitualSequence() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const visualRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -123,6 +124,20 @@ export function RitualSequence() {
         schedule();
       };
 
+      /**
+       * Click on the 3D visual: step to the next beat while the sequence is pinned.
+       * On the last beat the link is left alone and goes to the next section (#frases).
+       */
+      const onVisualClick = (event: MouseEvent) => {
+        const next = activeBeat + 1;
+        if (next > LAST) return;
+        event.preventDefault();
+        const top = section.getBoundingClientRect().top + window.scrollY - stickyTop();
+        window.scrollTo({ top: top + (ritualBeats[next].from + 0.04) * range(), behavior: "smooth" });
+      };
+      const visual = visualRef.current;
+      visual?.addEventListener("click", onVisualClick);
+
       /** Keyboard users: focusing a link inside a hidden beat scrolls to that beat. */
       const onFocus = (event: FocusEvent) => {
         const beat = (event.target as HTMLElement).closest<HTMLElement>("[data-beat]");
@@ -183,6 +198,7 @@ export function RitualSequence() {
         window.removeEventListener("resize", onScroll);
         window.removeEventListener("load", onLoad);
         section.removeEventListener("focusin", onFocus);
+        visual?.removeEventListener("click", onVisualClick);
         section.removeAttribute("data-running");
         section.removeAttribute("data-started");
         poster.style.visibility = "";
@@ -218,8 +234,9 @@ export function RitualSequence() {
         >
           {/* Sequence: poster (first frame) + canvas drawn over it once frames arrive */}
           <a
+            ref={visualRef}
             href="#frases"
-            aria-label="Ir a la siguiente sección: Frases de marca"
+            aria-label="Siguiente momento de Del grano a la taza"
             className="group relative mx-auto block aspect-square w-full max-w-[26rem] motion-js:size-[min(84vw,calc(100svh-25rem))] motion-js:max-w-none motion-js:sm:size-[min(70vw,calc(100svh-29rem))] motion-js:lg:size-[min(46vw,78svh)]"
           >
             <span className="absolute inset-[9%] rounded-full bg-tint" />
