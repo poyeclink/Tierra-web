@@ -217,12 +217,13 @@ export function RitualSequence() {
           className="relative grid gap-16 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-x-16 lg:gap-y-28 motion-js:h-full motion-js:grid-rows-[auto_minmax(0,1fr)] motion-js:gap-4 motion-js:pt-4 motion-js:pb-14 sm:py-20 motion-js:sm:pt-8 motion-js:sm:pb-16 motion-js:lg:grid-cols-[0.95fr_1.05fr] motion-js:lg:grid-rows-1 motion-js:lg:items-center motion-js:lg:gap-16 motion-js:lg:py-8"
         >
           {/* Sequence: poster (first frame) + canvas drawn over it once frames arrive */}
-          <div
-            aria-hidden
-            className="relative mx-auto aspect-square w-full max-w-[26rem] motion-js:size-[min(84vw,calc(100svh-25rem))] motion-js:max-w-none motion-js:sm:size-[min(70vw,calc(100svh-29rem))] motion-js:lg:size-[min(46vw,78svh)]"
+          <a
+            href="#frases"
+            aria-label="Ir a la siguiente sección: Frases de marca"
+            className="group relative mx-auto block aspect-square w-full max-w-[26rem] motion-js:size-[min(84vw,calc(100svh-25rem))] motion-js:max-w-none motion-js:sm:size-[min(70vw,calc(100svh-29rem))] motion-js:lg:size-[min(46vw,78svh)]"
           >
             <span className="absolute inset-[9%] rounded-full bg-tint" />
-            <div className="ritual-frame absolute inset-0 motion-js:animate-float">
+            <div className="ritual-frame absolute inset-0 transition-transform duration-700 ease-calm group-hover:scale-[1.03] motion-js:animate-float">
               <picture>
                 <source media={SMALL} srcSet={ritualFrames.small.src(0)} />
                 {/* Plain <img>: the frame is pre-optimized and shares its URL with the canvas loader. */}
@@ -239,7 +240,7 @@ export function RitualSequence() {
               </picture>
               <canvas ref={canvasRef} className="absolute inset-0 hidden size-full motion-js:block" />
             </div>
-          </div>
+          </a>
 
           {/* Beats: stacked content by default, cross-faded in place when pinned */}
           <div className="contents motion-js:grid motion-js:min-h-0">
