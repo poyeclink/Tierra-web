@@ -9,7 +9,9 @@
     "lint": "eslint",
     "brand:sync": "node scripts/sync-brand-assets.mjs",
     "predev": "npm run brand:sync",
-    "prebuild": "npm run brand:sync"
+    "prebuild": "npm run brand:sync",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -25,6 +27,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }
